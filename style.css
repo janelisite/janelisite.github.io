@@ -1,0 +1,239 @@
+/* ------------------------------------------------------------
+   Jane Hanqi Li — desk homepage
+   Figma frame "home" is 2470 × 2112. Everything on the desk is
+   placed in % of that frame, so it scales with the window.
+   ------------------------------------------------------------ */
+:root {
+  --yellow: #f4f906;
+  --paper: #f7f3e7;
+  --ink: #000;
+  --pink: #fd2f89;
+  --blue: #3c83d9;
+  --mono: "Intel One Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --sans: "Instrument Serif", Georgia, serif; --ui: system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* 1 Figma px on the desk, as a fraction of the viewport width */
+  --fpx: calc(100vw / 2470);
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: var(--yellow) url("assets/background.jpg") top center / 100vw auto repeat-y;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+/* ============ DESK ============ */
+.desk {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2470 / 2112;
+  overflow: hidden;
+}
+.desk.is-pointing { cursor: pointer; }
+
+.obj {
+  position: absolute;
+  display: block;
+  pointer-events: none;          /* hover/click are decided in script.js using each PNG's shape */
+  transition: transform .28s cubic-bezier(.2,.7,.2,1), filter .28s;
+  will-change: transform;
+}
+.obj img { display: block; width: 100%; height: auto; }
+.obj.is-hover {
+  transform: translateY(calc(-14 * var(--fpx)));
+  filter: drop-shadow(calc(6 * var(--fpx)) calc(14 * var(--fpx)) 0 rgba(0,0,0,.18));
+}
+/* shown only if an image hasn't been exported yet */
+.obj.is-missing {
+  border: 2px dashed rgba(0,0,0,.35);
+  display: flex; align-items: center; justify-content: center;
+  font: 500 14px var(--mono);
+}
+
+.desk__name {
+  position: absolute;
+  top: calc(59 / 2112 * 100%);
+  right: calc(92 / 2470 * 100%);
+  margin: 0;
+  font: 700 max(18px, calc(48 * var(--fpx))) / 1.35 var(--mono);
+  letter-spacing: -0.06em;
+  z-index: 50;
+}
+.desk__footer {
+  position: absolute;
+  bottom: calc(12 / 2112 * 100%);
+  left: 0; right: 0;
+  margin: 0;
+  text-align: center;
+  font: 400 max(12px, calc(32 * var(--fpx))) / 1.4 var(--mono);
+  z-index: 50;
+}
+
+/* keyboard route: invisible until a link inside is focused */
+.desk__index {
+  position: absolute; left: 12px; bottom: 12px;
+  display: flex; flex-wrap: wrap; gap: 6px;
+  max-width: 60%;
+  z-index: 60;
+  clip-path: inset(50%);
+}
+.desk__index:focus-within { clip-path: none; }
+.desk__index a {
+  font: 400 14px var(--mono);
+  background: #fff; color: var(--ink);
+  border: 2px solid var(--ink);
+  padding: 2px 8px;
+  text-decoration: none;
+}
+
+/* ============ HOVER LABEL ============
+   Matches the Figma tag: white box, 2px black border,
+   Intel One Mono Regular 48 / frame. */
+.tag {
+  position: fixed;
+  left: 0; top: 0;
+  z-index: 100;
+  pointer-events: none;
+  background: #fff;
+  border: 2px solid var(--ink);
+  padding: .06em .58em .1em;
+  font: 400 clamp(15px, calc(48 * var(--fpx)), 30px) / 1.35 var(--mono);
+  white-space: nowrap;
+  transform-origin: 0 0;
+  animation: tag-pop .16s ease-out;
+}
+@keyframes tag-pop { from { opacity: 0; transform: scale(.9); } }
+@media (prefers-reduced-motion: reduce) { .tag { animation: none; } .obj { transition: none; } }
+
+/* ============ PHONE NAV ============ */
+.mobile-nav { display: none; }
+@media (hover: none), (max-width: 700px) {
+  .mobile-nav {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    padding: 16px max(16px, env(safe-area-inset-left)) 0 max(16px, env(safe-area-inset-right));
+  }
+  .mobile-nav a {
+    font: 400 15px var(--mono);
+    color: var(--ink); background: #fff;
+    border: 2px solid var(--ink);
+    padding: 3px 10px;
+    text-decoration: none;
+  }
+}
+
+/* ============ SCROLL SECTIONS ============ */
+.sheets {
+  display: grid;
+  gap: 40px;
+  padding: 56px max(16px, env(safe-area-inset-right)) 96px max(16px, env(safe-area-inset-left));
+  max-width: 980px;
+  margin: 0 auto;
+}
+.sheet {
+  background: var(--paper);
+  padding: 40px clamp(20px, 5vw, 56px) 44px;
+  box-shadow: 0 5px 10px rgba(0,0,0,.25);
+  scroll-margin-top: 24px;
+}
+.sheet:nth-child(2) { transform: rotate(.4deg); }
+.sheet:nth-child(3) { transform: rotate(-.3deg); }
+.sheet__title {
+  margin: 0 0 24px;
+  font: 700 clamp(30px, 4vw, 44px) / 1.1 var(--mono);
+  letter-spacing: -0.04em;
+}
+.sheet__body { max-width: 64ch; }
+.sheet__body p { margin: 0 0 14px; }
+.lede { font-size: 20px; line-height: 1.5; }
+.kicker {
+  margin: 28px 0 8px;
+  font: 500 13px var(--mono);
+  text-transform: uppercase; letter-spacing: .1em;
+  color: var(--blue);
+}
+.rows { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+.rows li { display: grid; gap: 2px; padding: 14px 0; border-bottom: 1px solid rgba(0,0,0,.25); }
+.rows b { font-weight: 500; }
+.rows span { color: #3d3d3d; }
+
+/* news as a coffee-shop receipt */
+.receipt {
+  list-style: none; margin: 0; padding: 0;
+  font-family: var(--mono); font-size: 15px;
+  border-top: 2px dashed var(--ink);
+}
+.receipt li {
+  display: grid; grid-template-columns: 8.5ch 1fr; gap: 16px;
+  padding: 12px 0; border-bottom: 2px dashed var(--ink);
+}
+.receipt time { color: var(--pink); font-variant-numeric: tabular-nums; }
+@media (max-width: 520px) { .receipt li { grid-template-columns: 1fr; gap: 2px; } }
+
+.inline-copy {
+  font: inherit; color: inherit; background: none; border: 0; padding: 0;
+  text-decoration: underline; text-decoration-color: var(--pink); text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* ============ CONTACT CARD ============ */
+.card-backdrop {
+  position: fixed; inset: 0; z-index: 200;
+  display: grid; place-items: center;
+  background: rgba(244, 249, 6, .6);
+  padding: 16px;
+}
+.card {
+  position: relative;
+  width: min(460px, 100%);
+  background: #fff;
+  border: 2px solid var(--ink);
+  box-shadow: 8px 10px 0 var(--ink);
+  padding: 28px 28px 24px;
+  animation: tag-pop .18s ease-out;
+}
+.card__title { margin: 0 0 12px; font: 700 28px/1.1 var(--mono); letter-spacing: -0.04em; }
+.card p { margin: 0 0 12px; }
+.card__mail { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; font: 400 17px var(--mono); }
+.card__meta { font-size: 14px; color: #555; margin-bottom: 0 !important; }
+.card__close {
+  position: absolute; top: 8px; right: 10px;
+  font: 400 26px/1 var(--mono); background: none; border: 0; cursor: pointer;
+}
+.btn {
+  font: 400 14px var(--mono);
+  background: var(--yellow); color: var(--ink);
+  border: 2px solid var(--ink);
+  padding: 2px 12px; cursor: pointer;
+}
+
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.sheet__body a { color: var(--ink); text-decoration-color: var(--pink); text-underline-offset: 3px; }
+
+/* ============ PHONE HOMEPAGE ============
+   Follows the Figma "phone" frame (393 × 477 top part): the desk is one picture,
+   exported as assets/desk-mobile.png and compressed to desk-mobile.webp; buttons sit under it. */
+.m-footer { display: none; }
+@media (max-width: 700px) {
+  .desk {
+    aspect-ratio: 393 / 477;
+    background: url("assets/desk-mobile.webp") 0 0 / 100% auto no-repeat;
+  }
+  .desk__objects, .desk__footer, .desk__index { display: none; }
+  .desk__name { top: calc(29 / 393 * 100vw); right: calc(18 / 393 * 100vw); font-size: 18px; }
+  .mobile-nav {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+    padding: 20px max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
+  }
+  .mobile-nav a { font-size: 16px; padding: 8px 14px; }
+  .m-footer {
+    display: block; margin: 0; padding: 48px 16px 28px;
+    text-align: center; font: 400 13px / 1.4 var(--mono);
+  }
+}

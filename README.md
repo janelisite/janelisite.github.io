@@ -1,70 +1,47 @@
-# Getting Started with Create React App
+# janeli.site — desk homepage
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## 1. Put the images in `assets/`
 
-## Available Scripts
+In Figma, every desk object already has a PNG export setting and a web-friendly layer name.
 
-In the project directory, you can run:
+1. Open the `portfolio2025` file.
+2. Press **Shift + Cmd + E** (File → Export frames and layers…).
+3. Make sure these 13 are ticked, then export them into this folder's `assets/`:
 
-### `npm start`
+| File | What it is |
+|---|---|
+| research.png | laptop |
+| contact.png | parcels + envelope (one photo) |
+| cv.png | clipboard |
+| news.png | coffee |
+| badge-linkedin.png, badge-scholar.png, badge-email.png | the three badges |
+| community.png | horseshoe |
+| illustration.png | sketchbook |
+| about.png | photo strip |
+| pencil.png | pencil + eraser |
+| teaching.png | apples |
+| background.jpg | the yellow paper (the rectangle called "background" to the right of the home frame; delete it after exporting) |
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Until an image is there, the page shows a dashed box with its file name.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+**If you move or resize an object in Figma**, its numbers in `OBJECTS` at the top of `script.js` need updating (x, y, w, h of the exported PNG in the 2470 × 2112 frame).
 
-### `npm test`
+## 2. Preview
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Open this folder in VS Code → right-click `index.html` → **Open with Live Server**.
 
-### `npm run build`
+Use Live Server rather than double-clicking the file: the hover check reads each PNG's shape, and browsers block that for `file://` pages.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## 3. Things to fill in
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+- `script.js` → `CONFIG`: your Google Scholar and LinkedIn URLs.
+- `index.html`: About / Research / News text.
+- `publications.html`, `cv.html`, `illustration.html`, `teaching.html`: content.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## How it works
 
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- Each object is its own transparent PNG, placed at its Figma position as a % of the frame, so the desk scales with the window.
+- Hover: the script checks which PNG is actually under the mouse (by transparency), lifts that object a little, and shows the label next to the cursor.
+- The parcels/envelope photo is split in two: top-right = Contact (opens a small card), the rest = Publications.
+- Click: About / Research / News scroll down the homepage; Publications, CV, Illustration, Teaching open their pages; the email badge copies your address.
+- Phones get a row of text links under the desk instead of hover. Keyboard users can Tab to a hidden list of the same links.

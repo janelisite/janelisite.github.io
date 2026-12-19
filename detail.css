@@ -1,0 +1,206 @@
+/* ------------------------------------------------------------
+   Detail pages (about, research, news, teaching, illustration, cv)
+   The object you clicked stays where it was on the desk, at the
+   bottom layer. Content sits on top, placed in Figma frame px.
+   ------------------------------------------------------------ */
+@import url("style.css");
+
+:root {
+  --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --warm-ink: #3b322a;   /* titles */
+  --warm-gray: #6e6156;  /* authors, notes, venues */
+}
+
+.stage {
+  position: relative;
+  min-height: calc(2112 * var(--fpx));
+  overflow: hidden;
+}
+.stage__objects {
+  position: absolute;
+  inset: 0 0 auto 0;
+  aspect-ratio: 2470 / 2112;
+  z-index: 0;
+}
+.stage.is-pointing { cursor: pointer; }
+
+.d-name {
+  position: absolute;
+  top: calc(59 * var(--fpx));
+  right: calc(92 * var(--fpx));
+  z-index: 3;
+  font: 700 max(18px, calc(48 * var(--fpx))) / 1.35 var(--mono);
+  letter-spacing: -0.06em;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+/* each page sets --x, --y, --w (Figma frame px) on .d-content */
+.d-content {
+  position: relative;
+  z-index: 2;
+  margin-left: calc(var(--x) * var(--fpx));
+  width: calc(var(--w) * var(--fpx));
+  min-width: 380px;
+  padding-top: calc(var(--y) * var(--fpx));
+  padding-bottom: calc(240 * var(--fpx) + 40px);
+}
+
+.d-h {
+  margin: 0 0 .7em;
+  font: 400 clamp(26px, calc(48 * var(--fpx)), 44px) / 1.15 var(--mono);
+}
+.d-h + .d-h, .d-block + .d-block { margin-top: calc(120 * var(--fpx)); }
+.d-text p {
+  margin: 0 0 .8em;
+  font: 400 clamp(19px, calc(28 * var(--fpx)), 25px) / 1.42 var(--serif);
+  text-wrap: pretty;
+}
+.d-text a, .d-link { color: var(--ink); text-underline-offset: 3px; }
+.d-text b { font-weight: 400; background: linear-gradient(transparent 62%, rgba(253,47,137,.35) 0); }
+.d-sub {
+  margin: -.2em 0 2em;
+  font: 400 clamp(20px, calc(32 * var(--fpx)), 28px) / 1.3 var(--serif);
+}
+.d-kicker {
+  margin: 2em 0 .6em;
+  font: 400 15px var(--mono);
+  text-transform: uppercase; letter-spacing: .08em;
+}
+
+/* list items: publications, news, teaching */
+.item { margin: 0 0 28px; }
+.item__meta { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 22px; margin-bottom: 4px; }
+.item__date { font: 700 14px / 1.2 Arial, "Helvetica Neue", sans-serif; min-width: 70px; }
+.item__links { display: flex; gap: 22px; font: 400 17px / 1.2 var(--serif); }
+.item__links a { color: var(--ink); text-underline-offset: 3px; }
+.item__title {
+  margin: 0 0 4px;
+  font: 400 clamp(18px, calc(24 * var(--fpx)), 22px) / 1.35 var(--serif);
+  color: var(--warm-ink);
+}
+/* publication titles: same mono as the headings, smaller; the title is the link */
+.item__title.is-pub {
+  font: 400 clamp(15px, calc(24 * var(--fpx)), 19px) / 1.45 var(--mono);
+  color: var(--warm-ink);
+}
+.item__title.is-pub a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(107, 94, 82, .45);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.item__title.is-pub a:hover { text-decoration-color: var(--pink); text-decoration-thickness: 2px; }
+.item__title .venue { font: italic 400 clamp(16px, calc(22 * var(--fpx)), 19px) / 1.4 var(--serif); color: var(--warm-gray); }
+.item__note {
+  margin: 0;
+  font: italic 400 clamp(16px, calc(21 * var(--fpx)), 19px) / 1.4 var(--serif);
+  color: var(--warm-gray);
+}
+.item__note u { color: var(--ink); text-underline-offset: 2px; }
+.item ul { margin: 4px 0 0; padding-left: 1.1em; font: 400 clamp(16px, calc(21 * var(--fpx)), 19px) / 1.45 var(--serif); color: var(--warm-ink); }
+
+/* illustration grid (2 × 620 × 718 frame px, gaps 154 / 127) */
+.art-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  column-gap: calc(154 * var(--fpx));
+  row-gap: calc(127 * var(--fpx));
+}
+.art-grid figure { margin: 0; }
+.art-grid .art { aspect-ratio: 620 / 718; width: 100%; background: #d9d9d9; object-fit: cover; display: block; }
+.art-grid figcaption { font: 400 14px var(--mono); padding-top: 6px; }
+
+.big-btn {
+  display: inline-block;
+  font: 500 17px var(--mono); color: var(--ink);
+  background: #fff; border: 2px solid var(--ink);
+  box-shadow: 5px 6px 0 var(--ink);
+  padding: 10px 18px; text-decoration: none;
+  margin: 4px 0 28px;
+}
+.big-btn:hover { transform: translate(2px, 2px); box-shadow: 3px 4px 0 var(--ink); }
+
+.d-footer {
+  position: absolute; left: 0; right: 0;
+  bottom: calc(36 * var(--fpx));
+  margin: 0; z-index: 2;
+  text-align: center;
+  font: 400 max(12px, calc(32 * var(--fpx))) / 1.4 var(--mono);
+}
+
+/* narrow screens: objects shrink with the page, text takes the width */
+@media (max-width: 820px) {
+  .d-content {
+    margin: 0; width: auto; min-width: 0;
+    padding: max(30vw, 90px) max(20px, env(safe-area-inset-right)) 90px max(20px, env(safe-area-inset-left));
+  }
+  .art-grid { gap: 14px; }
+}
+
+/* ---------- illustration gallery ----------
+   Each row: pictures share one height; widths follow their proportions (--r = w/h). */
+.gallery { display: grid; gap: calc(110 * var(--fpx)); }
+.art-row { display: flex; gap: calc(110 * var(--fpx)); align-items: flex-start; }
+.art-row figure { flex: var(--r) 1 0; margin: 0; min-width: 0; }
+.art-row a { display: block; }
+.art-row img {
+  display: block; width: 100%; height: auto;
+  box-shadow: 0 5px 10px rgba(0,0,0,.25);
+}
+.art-row figcaption { font: 400 clamp(13px, calc(22 * var(--fpx)), 16px) / 1.3 var(--mono); padding-top: 10px; }
+@media (max-width: 560px) { .art-row { flex-direction: column; gap: 28px; } .art-row figure { width: 100%; } }
+
+.lightbox {
+  position: fixed; inset: 0; z-index: 300;
+  display: grid; place-items: center;
+  background: rgba(244, 249, 6, .94);
+  padding: 24px;
+}
+.lightbox figure { margin: 0; display: grid; justify-items: center; gap: 12px; }
+.lightbox img { max-width: min(92vw, 1400px); max-height: 82vh; width: auto; height: auto; box-shadow: 0 8px 24px rgba(0,0,0,.3); }
+.lightbox figcaption { font: 400 16px var(--mono); background: #fff; border: 2px solid var(--ink); padding: 2px 12px; }
+.lightbox__close { position: absolute; top: 14px; right: 18px; font: 400 34px/1 var(--mono); background: none; border: 0; cursor: pointer; }
+
+/* ---------- one underline style for the whole site ----------
+   Light pink highlighter stroke under the text: links, highlighted words, your name in author lists. */
+:root { --hl: rgba(253, 47, 137, .35); --hl-hover: rgba(253, 47, 137, .6); }
+.d-text a, .d-text b, .d-link, .d-sub a,
+.item__title.is-pub a, .item__links a, .item__note u {
+  color: inherit;
+  text-decoration: none;
+  background-image: linear-gradient(transparent 62%, var(--hl) 0);
+  background-repeat: no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-image .15s;
+}
+.d-text a:hover, .d-link:hover, .d-sub a:hover,
+.item__title.is-pub a:hover, .item__links a:hover {
+  background-image: linear-gradient(transparent 62%, var(--hl-hover) 0);
+}
+.item__note u { color: var(--warm-ink); }
+
+/* news uses the publication style; its bullet lists match the author line */
+body[data-objects="news"] .item ul { font: italic 400 clamp(16px, calc(21 * var(--fpx)), 19px) / 1.45 var(--serif); color: var(--warm-gray); }
+
+/* news: one sentence per item; paper titles without a link are set in italic */
+.item__title.is-pub em { font-style: italic; }
+
+/* ============ PHONE DETAIL PAGES ============ */
+.d-back, .m-photo { display: none; }
+@media (max-width: 700px) {
+  .stage__objects { display: none; }
+  .stage { min-height: 100vh; }
+  .d-back {
+    display: block; position: absolute; z-index: 3;
+    top: 22px; left: max(16px, env(safe-area-inset-left));
+    font: 400 16px / 1 var(--mono); color: var(--ink); text-decoration: none;
+    background: #fff; border: 2px solid var(--ink); padding: 7px 12px;
+  }
+  .d-name { top: 26px; right: max(16px, env(safe-area-inset-right)); font-size: 18px; }
+  .d-content { padding-top: 96px; padding-bottom: 96px; }
+  .m-photo { display: block; float: right; width: 28%; margin: 0 0 12px 16px; box-shadow: 0 4px 10px rgba(0,0,0,.25); }
+  .d-footer { bottom: 24px; font-size: 13px; }
+}
