@@ -218,7 +218,7 @@ body {
 
 /* ============ PHONE HOMEPAGE ============
    Follows the Figma "phone" frame (393 × 477 top part): the desk is one picture,
-   exported as assets/desk-mobile.png and compressed to desk-mobile.webp; buttons sit under it. */
+   exported from Figma and compressed to assets/desk-mobile.webp; buttons sit under it. */
 .m-footer { display: none; }
 @media (max-width: 700px) {
   .desk {

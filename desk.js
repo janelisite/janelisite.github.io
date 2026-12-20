@@ -51,12 +51,12 @@ function placeObjects(layer, list) {
     const img = new Image();
     img.alt = "";
     img.decoding = "async";
-    img.src = `assets/${o.file || o.key}.png`;
+    img.src = `assets/${o.file || o.key}.webp`;
     img.onload = () => { o.mask = buildMask(img); };
     img.onerror = () => {
       el.classList.add("is-missing");
       el.style.height = pct(o.h, FRAME.h);
-      el.textContent = `${o.file || o.key}.png`;
+      el.textContent = `${o.file || o.key}.webp`;
     };
     el.appendChild(img);
     layer.appendChild(el);
