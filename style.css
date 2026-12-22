@@ -66,6 +66,17 @@ body {
   letter-spacing: -0.06em;
   z-index: 50;
 }
+/* small hint under the name (desktop only) */
+.desk__hint {
+  position: absolute;
+  top: calc(150 / 2112 * 100%);
+  right: calc(92 / 2470 * 100%);
+  margin: 0;
+  text-align: right;
+  font: 400 max(12px, calc(20 * var(--fpx))) / 1.45 var(--mono);
+  z-index: 50;
+  pointer-events: none;
+}
 .desk__footer {
   position: absolute;
   bottom: calc(12 / 2112 * 100%);
@@ -233,7 +244,7 @@ body {
     aspect-ratio: 393 / 477;
     background: url("assets/desk-mobile.webp") 0 0 / 100% auto no-repeat;
   }
-  .desk__objects, .desk__footer, .desk__index { display: none; }
+  .desk__objects, .desk__footer, .desk__index, .desk__hint { display: none; }
   .desk__name { top: calc(29 / 393 * 100vw); right: calc(18 / 393 * 100vw); font-size: 18px; }
   .mobile-nav {
     display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
