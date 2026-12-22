@@ -20,7 +20,7 @@ function setHover(o, x, y) {
 }
 
 // ignore the pointer while it's on the page's own text, links and pictures
-const onContent = (t) => t.closest(".d-content > *, .d-name, .d-footer");
+const onContent = (t) => t.closest(".d-content > *, .cs-body, .d-name, .d-footer");
 
 stage.addEventListener("pointermove", (e) => {
   if (e.pointerType !== "mouse") return;
